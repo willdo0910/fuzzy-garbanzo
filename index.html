@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant Cá Nhân | Dành Riêng Cho Founder & CEO Việt Nam</title>
+  <meta name="description" content="AI assistant cá nhân hóa — làm việc 24/7, không leak thông tin nội bộ, tiết kiệm 6-13 triệu/tháng so với thuê trợ lý thật.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0a0f2e;
+      --navy-light: #111936;
+      --navy-mid: #1a2347;
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --blue-pale: #dbeafe;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --white: #ffffff;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --border: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.04);
+      --card-hover: rgba(255,255,255,0.07);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+      --shadow-lg: 0 8px 48px rgba(0,0,0,0.4);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── UTILITY ─────────────────────────────────── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tag-blue {
+      background: rgba(37,99,235,0.2);
+      color: var(--blue-light);
+      border: 1px solid rgba(37,99,235,0.3);
+    }
+
+    .tag-gold {
+      background: rgba(245,158,11,0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245,158,11,0.3);
+    }
+
+    .highlight { color: var(--gold); }
+    .highlight-blue { color: var(--blue-light); }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    h2.section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    p.section-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 64px;
+      line-height: 1.7;
+    }
+
+    /* ─── BUTTONS ─────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 0 0 0 rgba(37,99,235,0.4);
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245,158,11,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .btn-lg {
+      padding: 18px 36px;
+      font-size: 17px;
+      border-radius: 10px;
+    }
+
+    /* ─── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      background: rgba(10,15,46,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); background: var(--card-bg); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ─── HERO ────────────────────────────────────── */
+    #hero {
+      padding: 160px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+    }
+
+    .hero-glow-1 {
+      background: rgba(37,99,235,0.15);
+      top: -200px;
+      left: -200px;
+    }
+
+    .hero-glow-2 {
+      background: rgba(245,158,11,0.08);
+      bottom: -200px;
+      right: -100px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      margin-bottom: 28px;
+    }
+
+    h1.hero-title {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hero-stat-num span { color: var(--gold); }
+
+    .hero-stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 48px;
+      background: var(--border);
+      align-self: center;
+    }
+
+    /* ─── PAIN POINTS ─────────────────────────────── */
+    #pain {
+      padding: 100px 0;
+      background: var(--navy-light);
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .pain-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s;
+    }
+
+    .pain-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-3px);
+    }
+
+    .pain-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      background: rgba(245,158,11,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(245,158,11,0.2);
+    }
+
+    .pain-text h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--white);
+      line-height: 1.4;
+    }
+
+    .pain-text p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ─── SOLUTION ────────────────────────────────── */
+    #solution {
+      padding: 100px 0;
+    }
+
+    .solution-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .solution-visual {
+      position: relative;
+    }
+
+    .chat-demo {
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .chat-info { flex: 1; }
+    .chat-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .chat-status { font-size: 12px; color: #22c55e; display: flex; align-items: center; gap: 5px; }
+    .chat-status::before { content: ''; width: 7px; height: 7px; background: #22c55e; border-radius: 50%; display: inline-block; }
+
+    .chat-msg {
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .chat-msg.user { flex-direction: row-reverse; }
+
+    .chat-bubble {
+      max-width: 75%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .chat-bubble-ai {
+      background: var(--navy-mid);
+      color: var(--white);
+      border-radius: 4px 14px 14px 14px;
+    }
+
+    .chat-bubble-user {
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 14px 4px 14px 14px;
+    }
+
+    .solution-text h2 { text-align: left; margin-bottom: 16px; }
+    .solution-text p.section-subtitle { text-align: left; margin: 0 0 32px; max-width: 100%; }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-check {
+      width: 24px;
+      height: 24px;
+      background: rgba(37,99,235,0.2);
+      border: 1px solid rgba(37,99,235,0.4);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-light);
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-item p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+    }
+    .feature-item strong { color: var(--white); }
+
+    /* ─── SOCIAL PROOF ────────────────────────────── */
+    #proof {
+      padding: 100px 0;
+      background: var(--navy-light);
+    }
+
+    .proof-highlight {
+      background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(245,158,11,0.08));
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: var(--radius);
+      padding: 48px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .proof-number {
+      font-size: clamp(48px, 8vw, 72px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .proof-label {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .testimonial {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      left: 24px;
+      font-size: 72px;
+      line-height: 1;
+      font-family: Georgia, serif;
+      color: var(--blue);
+      opacity: 0.5;
+    }
+
+    .testimonial-text {
+      font-size: 17px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 24px;
+      padding-top: 20px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .author-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .author-role { font-size: 13px; color: var(--text-secondary); }
+
+    .proof-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .proof-stat {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .proof-stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .proof-stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* ─── PRICING ─────────────────────────────────── */
+    #pricing {
+      padding: 100px 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(160deg, rgba(37,99,235,0.12), rgba(37,99,235,0.05));
+      border-color: rgba(37,99,235,0.4);
+      transform: scale(1.03);
+      box-shadow: 0 0 40px rgba(37,99,235,0.2);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.03) translateY(-4px);
+    }
+
+    .pricing-card.limited {
+      border-color: rgba(245,158,11,0.3);
+      background: linear-gradient(160deg, rgba(245,158,11,0.08), rgba(245,158,11,0.03));
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 18px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-popular {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .badge-limited {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .plan-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .plan-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .plan-price {
+      margin-bottom: 28px;
+    }
+
+    .plan-price-num {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-price-num .unit {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .plan-price-period {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 32px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .plan-features li i {
+      color: #22c55e;
+      font-size: 13px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .plan-features li.miss { color: var(--text-secondary); }
+    .plan-features li.miss i { color: var(--gray-400); }
+
+    .plan-savings {
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #4ade80;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ─── FAQ ─────────────────────────────────────── */
+    #faq {
+      padding: 100px 0;
+      background: var(--navy-light);
+    }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item.open {
+      border-color: rgba(37,99,235,0.3);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 22px 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .faq-question span {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.45;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 28px 24px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .faq-answer a { color: var(--blue-light); text-decoration: none; }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ─── FINAL CTA ───────────────────────────────── */
+    #final-cta {
+      padding: 100px 0 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-box {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(37,99,235,0.12), rgba(10,15,46,0.4));
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: 24px;
+      padding: 72px 48px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.7;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      background: var(--navy);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo { font-size: 16px; font-weight: 700; }
+    .footer-copy { font-size: 13px; color: var(--text-secondary); }
+
+    /* ─── ANIMATIONS ──────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MOBILE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      #hero { padding: 120px 0 72px; }
+      .hero-stats { gap: 28px; }
+      .hero-divider { display: none; }
+
+      .solution-layout { grid-template-columns: 1fr; }
+      .solution-visual { order: -1; }
+
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .pricing-card.featured:hover { transform: translateY(-4px); }
+
+      .proof-stats { grid-template-columns: 1fr; }
+
+      .cta-box { padding: 48px 24px; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: center; }
+      .cta-actions { flex-direction: column; align-items: center; }
+      .proof-highlight { padding: 32px 24px; }
+      .pain-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────── -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+      <span>Grey AI</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#pain">Vấn đề</a></li>
+      <li><a href="#solution">Giải pháp</a></li>
+      <li><a href="#proof">Thực tế</a></li>
+      <li><a href="#pricing">Bảng giá</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">
+        Xem bảng giá
+        <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="tag tag-blue">
+          <i class="fa-solid fa-bolt"></i>
+          AI Assistant Cá Nhân — Dành cho Founder & CEO
+        </span>
+      </div>
+
+      <h1 class="hero-title">
+        Trợ lý của bạn<br>
+        <span class="highlight">không bao giờ nghỉ.</span><br>
+        Không bao giờ leak.
+      </h1>
+
+      <p class="hero-sub">
+        AI assistant cá nhân hóa — hiểu ngành của bạn, bảo vệ dữ liệu nội bộ,
+        làm việc 24/7 với giá chỉ bằng <strong style="color: var(--white);">⅕ trợ lý thật</strong>.
+        Tiết kiệm 6–13 triệu mỗi tháng từ ngay tháng đầu.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-gold btn-lg">
+          <i class="fa-solid fa-rocket"></i>
+          Bắt đầu ngay — từ 2 triệu/tháng
+        </a>
+        <a href="#solution" class="btn btn-outline btn-lg">
+          Tìm hiểu thêm
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span>24/7</span></div>
+          <div class="hero-stat-label">Không nghỉ lễ, không nghỉ ốm</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span>6–13</span><small style="font-size:18px">tr</small></div>
+          <div class="hero-stat-label">Tiết kiệm mỗi tháng so với người thật</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span>15</span><small style="font-size:18px"> phút</small></div>
+          <div class="hero-stat-label">Thời gian setup & bắt đầu dùng được</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PAIN POINTS ───────────────────────────────────── -->
+<section id="pain">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag tag-gold">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Bạn đang gặp phải...
+      </span>
+    </div>
+    <h2 class="section-title">
+      6 nỗi đau mà bất kỳ founder nào<br>
+      <span class="highlight">cũng đang chịu đựng</span>
+    </h2>
+    <p class="section-subtitle">
+      Không phải bạn yếu. Hệ thống chưa được thiết kế cho người chạy một mình với ngàn thứ phải lo.
+    </p>
+
+    <div class="pain-grid">
+
+      <div class="pain-card fade-in">
+        <div class="pain-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+        <div class="pain-text">
+          <h3>Lương trợ lý thật: 8–15 triệu/tháng</h3>
+          <p>Chưa kể BHXH, thưởng lễ tết, và những ngày bạn phải trả lương nhưng việc không ra. Trong khi đó, bạn vẫn không kiểm soát được thông tin họ mang ra ngoài.</p>
+        </div>
+      </div>
+
+      <div class="pain-card fade-in">
+        <div class="pain-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+        <div class="pain-text">
+          <h3>Trợ lý người giỏi 1–2 mảng, không hơn</h3>
+          <p>Muốn người vừa làm content vừa phân tích số liệu vừa soạn hợp đồng? Không tồn tại. Bạn phải chọn, hoặc thuê nhiều người — ngốn tiền gấp đôi.</p>
+        </div>
+      </div>
+
+      <div class="pain-card fade-in">
+        <div class="pain-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="pain-text">
+          <h3>Research & R&D: chậm, nông, không đủ</h3>
+          <p>Bạn cần báo cáo đối thủ lúc 11 giờ đêm trước cuộc họp sáng mai. Trợ lý thật đã ngủ. Và ngay cả khi tỉnh, họ không đủ sâu để cho bạn insight đủ tốt ra quyết định.</p>
+        </div>
+      </div>
+
+      <div class="pain-card fade-in">
+        <div class="pain-icon"><i class="fa-solid fa-chart-line-down"></i></div>
+        <div class="pain-text">
+          <h3>Kinh tế khó — vừa muốn người giỏi, vừa tight budget</h3>
+          <p>Người giỏi thì đắt. Người rẻ thì chưa ổn. Khoảng giữa gần như không tồn tại. Và trong khi bạn đang loay hoay tuyển, việc vẫn đang tắc.</p>
+        </div>
+      </div>
+
+      <div class="pain-card fade-in">
+        <div class="pain-icon"><i class="fa-solid fa-user-secret"></i></div>
+        <div class="pain-text">
+          <h3>Nỗi lo leak thông tin — ngày nào cũng ngáy ngủ</h3>
+          <p>Trợ lý biết chiến lược pricing, danh sách khách hàng, con số lợi nhuận. Một ngày họ nghỉ và mang data đi. Bạn không có cách nào phòng ngừa 100%.</p>
+        </div>
+      </div>
+
+      <div class="pain-card fade-in">
+        <div class="pain-icon"><i class="fa-solid fa-face-tired"></i></div>
+        <div class="pain-text">
+          <h3>Bạn đang làm việc thay trợ lý</h3>
+          <p>Khi không có người hỗ trợ đủ tốt, bạn tự ôm hết. Buổi tối reply email, sáng sớm check số liệu, cuối tuần soạn báo cáo. Founder lại trở thành nhân viên của chính mình.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOLUTION ──────────────────────────────────────── -->
+<section id="solution">
+  <div class="container">
+    <div class="solution-layout">
+      <div class="solution-visual fade-in">
+        <div class="chat-demo">
+          <div class="chat-header">
+            <div class="chat-avatar"><i class="fa-solid fa-robot" style="color:white"></i></div>
+            <div class="chat-info">
+              <div class="chat-name">AI Assistant của bạn</div>
+              <div class="chat-status">Đang hoạt động — 24/7</div>
+            </div>
+          </div>
+
+          <div class="chat-msg user">
+            <div class="chat-bubble chat-bubble-user">
+              Tổng kết tuần này: doanh thu, chi phí, margin. Cần trước 8h sáng.
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <div class="chat-bubble chat-bubble-ai">
+              ✅ Báo cáo tuần W9 đã sẵn:<br><br>
+              • Doanh thu: 284.5tr (+12% so W8)<br>
+              • Chi phí vận hành: 102.3tr<br>
+              • Gross margin: 64.1% ↑<br>
+              • Top deal: Công ty X — 45tr<br><br>
+              Đã export PDF + gửi vào Google Drive. Cần gì thêm không anh?
+            </div>
+          </div>
+
+          <div class="chat-msg user">
+            <div class="chat-bubble chat-bubble-user">
+              Research đối thủ mới — họ đang làm gì trong Q1?
+            </div>
+          </div>
+
+          <div class="chat-msg">
+            <div class="chat-bubble chat-bubble-ai">
+              Em đang scan... Sẽ có summary đầy đủ trong 3 phút. Anh muốn so sánh pricing hay product direction?
+            </div>
+          </div>
+        </div>
+
+        <!-- floating badge -->
+        <div style="position:absolute; bottom:-16px; right:-16px; background: var(--navy-mid); border: 1px solid rgba(34,197,94,0.4); border-radius: 12px; padding: 12px 18px; display:flex; align-items:center; gap: 10px; box-shadow: var(--shadow);">
+          <i class="fa-solid fa-shield-halved" style="color: #22c55e; font-size: 20px;"></i>
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--white);">Dữ liệu nội bộ</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Chỉ bạn mới truy cập được</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-text fade-in">
+        <div class="section-label" style="justify-content:flex-start; margin-bottom:12px">
+          <span class="tag tag-blue">Giải pháp</span>
+        </div>
+        <h2 class="section-title">
+          Không phải tool.<br>
+          <span class="highlight-blue">Trợ lý của riêng bạn.</span>
+        </h2>
+        <p class="section-subtitle">
+          AI assistant được setup theo đúng ngành, đúng phong cách làm việc, đúng dữ liệu nội bộ của bạn. Không phải chatbot chung chung.
+        </p>
+
+        <ul class="feature-list">
+          <li class="feature-item">
+            <div class="feature-check"><i class="fa-solid fa-check"></i></div>
+            <p><strong>Hiểu ngành của bạn ngay từ ngày đầu</strong> — kế toán, forex, ops, sales: setup theo đúng domain, không phải AI "đa năng nông cạn".</p>
+          </li>
+          <li class="feature-item">
+            <div class="feature-check"><i class="fa-solid fa-check"></i></div>
+            <p><strong>Biến data bạn đang có thành quyết định cụ thể mỗi tuần</strong> — không chỉ summarize, mà đưa ra insight có thể act ngay.</p>
+          </li>
+          <li class="feature-item">
+            <div class="feature-check"><i class="fa-solid fa-check"></i></div>
+            <p><strong>Làm được nhiều việc song song</strong> — research, phân tích số, soạn thảo, nhắc lịch, báo cáo. Không giỏi 1 mảng — giỏi mọi mảng bạn cần.</p>
+          </li>
+          <li class="feature-item">
+            <div class="feature-check"><i class="fa-solid fa-check"></i></div>
+            <p><strong>Dữ liệu nội bộ không bao giờ ra ngoài</strong> — chạy locally trên máy của bạn, không qua cloud của bên thứ ba.</p>
+          </li>
+          <li class="feature-item">
+            <div class="feature-check"><i class="fa-solid fa-check"></i></div>
+            <p><strong>Hoạt động lúc 2h sáng, cuối tuần, ngày lễ</strong> — không mệt, không mood swing, không phán xét khi bạn cần gấp.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOCIAL PROOF ───────────────────────────────────── -->
+<section id="proof">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag tag-blue">
+        <i class="fa-solid fa-star"></i>
+        Thực tế — Không phải lời hứa
+      </span>
+    </div>
+    <h2 class="section-title fade-in">
+      Close deal đầu tiên:<br>
+      <span class="highlight">15 phút</span>
+    </h2>
+    <p class="section-subtitle fade-in">
+      Không phải vì chúng tôi bán giỏi. Mà vì người ta đã sẵn sàng giải quyết bài toán này từ lâu — chỉ cần có giải pháp đủ tốt.
+    </p>
+
+    <div class="proof-highlight fade-in">
+      <div style="display:grid; grid-template-columns: repeat(3,1fr); gap: 24px; flex-wrap:wrap;">
+        <div>
+          <div class="proof-number" style="color: var(--gold);">15<span style="font-size:32px; color: var(--text-secondary)"> phút</span></div>
+          <div class="proof-label">Deal đầu tiên được close — không cần thuyết phục nhiều</div>
+        </div>
+        <div>
+          <div class="proof-number" style="color: var(--blue-light);">ROI</div>
+          <div class="proof-label" style="margin-top:8px">Khách hàng hoàn vốn ngay tháng đầu tiên sử dụng</div>
+        </div>
+        <div>
+          <div class="proof-number">0<span style="font-size:32px; color: var(--text-secondary)"> leak</span></div>
+          <div class="proof-label">Không có bất kỳ thông tin nội bộ nào bị lộ ra ngoài</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial fade-in">
+      <p class="testimonial-text">
+        "Tôi làm forex trading — mỗi ngày phải track 10+ cặp tiền, đọc news macro, theo dõi session London/NY. Trước đây tôi mất 2–3 tiếng mỗi sáng chỉ để tổng hợp thông tin. Bây giờ AI assistant làm hết, sắp xếp theo priority tôi đặt ra, và còn alert tôi khi có signal quan trọng. Tôi recover được 15 tiếng/tuần. Quan trọng hơn — không ai ngoài tôi biết tôi đang theo dõi gì, strategy gì."
+      </p>
+      <div class="testimonial-author">
+        <div class="author-avatar">📈</div>
+        <div>
+          <div class="author-name">Khách hàng đầu tiên chia sẻ</div>
+          <div class="author-role">Forex Trader & Nhà đầu tư cá nhân, TP.HCM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-stats fade-in">
+      <div class="proof-stat">
+        <div class="proof-stat-num">6–13tr</div>
+        <div class="proof-stat-label">Tiết kiệm mỗi tháng so với trợ lý người thật (8–15tr/tháng)</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">71–155tr</div>
+        <div class="proof-stat-label">Tiết kiệm trong 1 năm so với thuê nhân sự fulltime</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">&lt; 1 ngày</div>
+        <div class="proof-stat-label">Thời gian từ đăng ký đến assistant đã hoạt động đầy đủ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ────────────────────────────────────────── -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag tag-blue">
+        <i class="fa-solid fa-tag"></i>
+        Bảng giá minh bạch
+      </span>
+    </div>
+    <h2 class="section-title fade-in">
+      Giá rõ ràng.<br>
+      <span class="highlight">Không phí ẩn. Không lock-in.</span>
+    </h2>
+    <p class="section-subtitle fade-in">
+      Mỗi gói đều bao gồm AI assistant cá nhân hóa hoàn toàn. Khác nhau ở mức độ hỗ trợ.
+    </p>
+
+    <div class="pricing-grid">
+
+      <!-- BASIC -->
+      <div class="pricing-card fade-in">
+        <div class="plan-name">Basic</div>
+        <div class="plan-desc">Dành cho founder muốn bắt đầu nhanh, tự tay tùy chỉnh thêm.</div>
+        <div class="plan-price">
+          <div class="plan-price-num">2.000.000<span class="unit">đ</span></div>
+          <div class="plan-price-period">mỗi tháng</div>
+        </div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> Setup AI assistant cá nhân hóa</li>
+          <li><i class="fa-solid fa-check"></i> Training theo domain của bạn</li>
+          <li><i class="fa-solid fa-check"></i> Hỗ trợ manual qua Telegram</li>
+          <li><i class="fa-solid fa-check"></i> 1 lần fix ngoài/tháng</li>
+          <li class="miss"><i class="fa-solid fa-minus"></i> Unlimited support</li>
+          <li class="miss"><i class="fa-solid fa-minus"></i> Response trong ngày</li>
+        </ul>
+        <a href="#final-cta" class="btn btn-outline" style="width:100%; justify-content:center;">
+          Chọn gói Basic
+        </a>
+        <div class="plan-savings">Tiết kiệm 6–13 triệu/tháng so với nhân sự</div>
+      </div>
+
+      <!-- PRO — FEATURED -->
+      <div class="pricing-card featured fade-in">
+        <div class="pricing-badge badge-popular">⭐ Phổ biến nhất</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-desc">Full support, không giới hạn. Bạn tập trung làm việc — chúng tôi lo phần còn lại.</div>
+        <div class="plan-price">
+          <div class="plan-price-num" style="color: var(--blue-light);">5.000.000<span class="unit">đ</span></div>
+          <div class="plan-price-period">mỗi tháng</div>
+        </div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> Tất cả tính năng Basic</li>
+          <li><i class="fa-solid fa-check"></i> Setup nâng cao, tối ưu theo workflow</li>
+          <li><i class="fa-solid fa-check"></i> Support unlimited — không giới hạn lần</li>
+          <li><i class="fa-solid fa-check"></i> Response trong ngày (không qua đêm)</li>
+          <li><i class="fa-solid fa-check"></i> Tích hợp tool ngoài (Notion, Sheets, v.v.)</li>
+          <li><i class="fa-solid fa-check"></i> Monthly review & optimization</li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary" style="width:100%; justify-content:center; background: var(--blue-light);">
+          <i class="fa-solid fa-rocket"></i> Chọn gói Pro
+        </a>
+        <div class="plan-savings">Được 80% khách hàng lựa chọn</div>
+      </div>
+
+      <!-- NĂM — LIMITED -->
+      <div class="pricing-card limited fade-in">
+        <div class="pricing-badge badge-limited">⚡ Limited — Giá tốt nhất</div>
+        <div class="plan-name">Gói Năm</div>
+        <div class="plan-desc">Cơ hội duy nhất mua giá này. Chỉ mở trong thời gian nhất định.</div>
+        <div class="plan-price">
+          <div class="plan-price-num" style="color: var(--gold);">25.000.000<span class="unit">đ</span></div>
+          <div class="plan-price-period">trọn gói 12 tháng</div>
+        </div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> Toàn bộ tính năng Pro trong 12 tháng</li>
+          <li><i class="fa-solid fa-check"></i> Setup, training, optimize toàn diện</li>
+          <li><i class="fa-solid fa-check"></i> Ưu tiên support cao nhất</li>
+          <li><i class="fa-solid fa-check"></i> Update miễn phí cả năm</li>
+          <li><i class="fa-solid fa-check"></i> <strong>Tiết kiệm 35tr so với gói Pro năm</strong></li>
+          <li><i class="fa-solid fa-check"></i> Tiết kiệm 71–155tr so với thuê nhân sự</li>
+        </ul>
+        <a href="#final-cta" class="btn btn-gold" style="width:100%; justify-content:center;">
+          <i class="fa-solid fa-bolt"></i> Chốt gói Năm
+        </a>
+        <div class="plan-savings" style="color: var(--gold); border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.1);">
+          ~2.083.000đ/tháng — tiết kiệm nhất
+        </div>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; margin-top:40px; font-size:14px; color: var(--text-secondary);">
+      <i class="fa-solid fa-shield-halved" style="color: var(--blue-light); margin-right:6px;"></i>
+      Không có phí ẩn. Không auto-renew nếu bạn không đồng ý. Cancel bất cứ lúc nào.
+    </p>
+  </div>
+</section>
+
+<!-- ─── FAQ ───────────────────────────────────────────── -->
+<section id="faq">
+  <div class="container">
+    <div class="section-label">
+      <span class="tag tag-gold">
+        <i class="fa-regular fa-circle-question"></i>
+        Câu hỏi thường gặp
+      </span>
+    </div>
+    <h2 class="section-title fade-in">Bạn đang thắc mắc gì?</h2>
+    <p class="section-subtitle fade-in">Những câu hỏi chúng tôi nghe nhiều nhất — trả lời thẳng, không vòng vo.</p>
+
+    <div class="faq-list">
+
+      <div class="faq-item fade-in">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Dữ liệu nội bộ của tôi có bị ra ngoài không?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <strong>Không.</strong> AI assistant chạy locally trên máy tính hoặc server của bạn, không qua cloud của chúng tôi hay bất kỳ bên thứ ba nào. Dữ liệu bạn đưa vào — chiến lược, số liệu, danh sách khách hàng — chỉ tồn tại trên thiết bị của bạn. Chúng tôi không có cách nào truy cập vào, ngay cả khi muốn.
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Tôi không biết gì về tech — có tự dùng được không?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          Được. Chúng tôi setup toàn bộ cho bạn — từ cài đặt, cấu hình, training theo domain, đến hướng dẫn cách dùng hiệu quả. Bạn chỉ cần biết chat là đủ. Hầu hết khách hàng dùng được hoàn toàn bình thường sau 30 phút làm quen.
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>AI assistant làm được những việc gì cụ thể?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          Tùy domain bạn chọn, nhưng những việc phổ biến nhất: tổng hợp số liệu & báo cáo định kỳ, research đối thủ/thị trường/tin tức ngành, soạn thảo email/hợp đồng/proposal, nhắc lịch và theo dõi deadline, phân tích P&L/cashflow đơn giản, và trả lời câu hỏi nội bộ dựa trên dữ liệu bạn đã đưa vào. Nếu bạn có nhu cầu đặc thù, chúng tôi train thêm.
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Cancel thì có mất tiền không? Có bị lock-in không?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          Gói tháng: cancel bất cứ lúc nào, có hiệu lực cuối tháng hiện tại. Không có phí penalty. Gói năm: thanh toán một lần, sử dụng đủ 12 tháng — không hoàn tiền sau khi setup xong (vì chi phí setup là real cost). Chúng tôi nói thẳng điều này ngay từ đầu.
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Nếu tôi cần thêm tính năng sau này thì sao?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          Gói Pro và Năm bao gồm cập nhật và tùy chỉnh thêm trong suốt thời gian sử dụng. Gói Basic được 1 lần fix/tune miễn phí mỗi tháng, yêu cầu thêm tính phí theo thời gian thực tế. Chúng tôi sẽ báo giá rõ trước khi làm.
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Tôi cần chuẩn bị gì để bắt đầu?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          Một máy tính (Windows hoặc Mac) kết nối internet ổn định. Chúng tôi sẽ hỗ trợ cài đặt từ xa hoặc gặp trực tiếp nếu bạn ở TP.HCM. Bạn cần chuẩn bị một buổi ~1 tiếng để chúng tôi hiểu workflow và domain của bạn — đây là phần quan trọng nhất để assistant thật sự hữu ích.
+        </div>
+      </div>
+
+      <div class="faq-item fade-in">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Khác gì so với dùng ChatGPT, Claude, Gemini trực tiếp?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          ChatGPT/Claude/Gemini là công cụ chung chung — bạn phải tự biết cách prompt, không nhớ context của bạn, không được training theo ngành của bạn. AI assistant của chúng tôi được cấu hình sẵn theo đúng workflow, được nạp dữ liệu nội bộ của bạn, và tích hợp vào cách bạn làm việc hàng ngày. Là sự khác biệt giữa "tool" và "người đồng hành".
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ──────────────────────────────────────── -->
+<section id="final-cta">
+  <div class="cta-bg-glow"></div>
+  <div class="container">
+    <div class="cta-box fade-in">
+      <div class="section-label" style="margin-bottom:20px">
+        <span class="tag tag-gold">
+          <i class="fa-solid fa-clock"></i>
+          Bắt đầu hôm nay
+        </span>
+      </div>
+      <h2>
+        Thêm 1 tháng nữa bạn vẫn tự ôm hết,<br>
+        <span class="highlight">hay để AI lo cùng bạn?</span>
+      </h2>
+      <p>
+        Setup trong 1 ngày. Bắt đầu tiết kiệm từ tháng đầu. Không cần biết tech.
+        Chúng tôi lo toàn bộ phần kỹ thuật — bạn chỉ cần nói chuyện với assistant.
+      </p>
+      <div class="cta-actions">
+        <a href="https://m.me/greybotai" target="_blank" class="btn btn-gold btn-lg">
+          <i class="fa-brands fa-facebook-messenger"></i>
+          Nhắn tin tư vấn miễn phí
+        </a>
+        <a href="#pricing" class="btn btn-outline btn-lg">
+          Xem lại bảng giá
+        </a>
+      </div>
+      <p class="cta-note">
+        <i class="fa-regular fa-clock" style="margin-right: 5px;"></i>
+        Tư vấn free, không cam kết, không hard-sell.
+        Nếu không phù hợp, chúng tôi nói thẳng.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────── -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">
+      <i class="fa-solid fa-robot" style="color: var(--blue-light); margin-right: 8px;"></i>
+      Grey AI
+    </div>
+    <div class="footer-copy">
+      © 2026 Grey AI. AI Assistant cho Founder & CEO Việt Nam.
+    </div>
+    <div style="font-size: 13px; color: var(--text-secondary);">
+      <span style="margin-right: 16px;">Bảo mật tuyệt đối</span>
+      <span>Hỗ trợ 24/7</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ────────────────────────────────────────── -->
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Intersection Observer for fade-in
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (i % 4) * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Nav shadow on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 40 ? '0 4px 24px rgba(0,0,0,0.4)' : 'none';
+  }, { passive: true });
+</script>
+
+</body>
+</html>
